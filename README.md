@@ -29,6 +29,32 @@ java WalletTest
 
 The program was tested with successful and unsuccessful operations, including valid and invalid deposits, incorrect PINs, withdrawals, transfers, daily withdrawal limits, PIN changes and invalid phone numbers.
 
+### Sample Output
+
+===== MOBILE MONEY WALLET TEST =====
+Valid deposit: true
+Invalid deposit: false
+Wrong PIN withdrawal: false
+Successful withdrawal: true
+Successful transfer: true
+Additional deposit: true
+Insufficient balance: false
+Daily limit exceeded: false
+PIN change: true
+New PIN verification: true
+Transfer to same wallet: false
+Transfer to null wallet: false
+Incorrect old PIN: false
+Invalid new PIN: false
+Invalid phone caught: Invalid phone number.
+
+===== FINAL WALLET DETAILS =====
+Ama Mensah (024****567): GHS 6300.00
+Kwame Asante (055****543): GHS 500.00
+
+Ama transactions: 5
+Kwame transactions: 1
+
 ### Reflection
 
 **1. Why should there be no setBalance() or getPin() method?**
@@ -73,6 +99,25 @@ java VehicleTest
 
 The program was tested using all five vehicle types. The test confirmed that each vehicle displays its details and calculates its fare according to its own fare rules.
 
+
+### Sample Output
+
+===== VEHICLE FARE REPORT =====
+
+Reg: GR-1234-24 | Capacity: 15
+Fare for 20.0 km: GHS 50.00
+
+Reg: GT-4567-25 | Capacity: 18 | Route: Madina - Legon
+Fare for 20.0 km: GHS 31.00
+
+Reg: GW-7890-24 | Capacity: 4 | Air Conditioned: true
+Fare for 20.0 km: GHS 66.00
+
+Reg: GS-2345-25 | Capacity: 50 | Company: VIP Jeoun
+Fare for 20.0 km: GHS 70.00
+
+Reg: GR-6789-25 | Capacity: 45 | Company: STC | Wi-Fi Available: true
+Fare for 20.0 km: GHS 135.00
 ### Reflection
 
 **1. What happens if you try to override getRegistrationNumber() in Taxi?**
@@ -116,6 +161,27 @@ java PayrollTest
 
 The program was tested with salaried, hourly, commission-based and intern employees. It successfully calculated individual salaries, overtime, commission, total payroll and both default and custom bonuses.
 
+
+### Sample Output
+
+===== EMPLOYEE PAYROLL REPORT =====
+Staff ID: EMP001 | Name: Ama Mensah | Role: Salaried | Pay: GHS 3000.00
+Staff ID: EMP002 | Name: Kwame Asante | Role: Hourly | Pay: GHS 3500.00
+Staff ID: EMP003 | Name: Akosua Boateng | Role: Commission | Pay: GHS 2500.00
+Staff ID: EMP004 | Name: Yaw Owusu | Role: Intern | Pay: GHS 1200.00
+
+===== TOTAL PAYROLL =====
+Total Payroll: GHS 10200.00
+
+===== BONUS CALCULATIONS =====
+Default Bonus (10%): GHS 300.00
+Custom Bonus (15%): GHS 450.00
+
+===== EMPLOYEE DESCRIPTIONS =====
+Ama Mensah receives fixed monthly pay of GHS 3000.00.
+Kwame Asante worked 170.0 hours.
+Akosua Boateng made sales worth GHS 10000.00.
+Yaw Owusu receives fixed monthly pay of GHS 1200.00.
 ### Reflection
 
 **1. What is the difference between compile-time and runtime polymorphism?**
@@ -170,6 +236,24 @@ The successful test results included:
 - Total cost of valid notifications: GHS 0.15.
 
 Invalid recipients were rejected. Only valid SMS and Email notifications were scheduled.
+
+### Sample Output
+
+===== NOTIFICATION REPORT =====
+Channel: SMS | Recipient: 0241234567 | Message: Your mobile money transaction ... | Cost: GHS 0.05
+Channel: SMS | Recipient: 0551234567 | Message: Your account has been credited... | Cost: GHS 0.10
+FAILED: Invalid recipient for SMS
+Channel: Email | Recipient: student@example.com | Message: Your university registration w... | Cost: GHS 0.00
+FAILED: Invalid recipient for Email
+Channel: Push Notification | Recipient: tok_123456789 | Message: You have received a new notifi... | Cost: GHS 0.00
+FAILED: Invalid recipient for Push Notification
+
+Total Cost of Valid Notifications: GHS 0.15
+
+===== SCHEDULED NOTIFICATIONS =====
+SMS scheduled for 2026-12-26 10:00 AM to 0241234567
+SMS scheduled for 2026-12-26 10:00 AM to 0551234567
+Email scheduled for 2026-12-26 10:00 AM to student@example.com
 
 ### Abstraction Experiment
 
