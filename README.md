@@ -94,9 +94,37 @@ Using `final` prevents subclasses from changing the method's implementation. Thi
 
 ---
 
-## Question 3: Polymorphism
 
-_To be completed._
+
+## Question 3: Polymorphism – Employee Payroll System
+
+### Implementation
+
+The payroll system uses an `Employee` parent class and three subclasses: `HourlyEmployee`, `CommissionEmployee` and `Intern`.
+
+Each subclass provides its own role and, where necessary, its own pay calculation. The `Payroll` class calculates total payroll, employee bonuses and employee descriptions.
+
+### How to Run
+
+```bash
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+```
+
+### Testing
+
+The program was tested with salaried, hourly, commission-based and intern employees. It successfully calculated individual salaries, overtime, commission, total payroll and both default and custom bonuses.
+
+### Reflection
+
+**1. What is the difference between compile-time and runtime polymorphism?**
+
+Compile-time polymorphism occurs when Java determines which overloaded method to use during compilation. Runtime polymorphism occurs when Java determines which overridden method to execute while the program is running.
+
+**2. Why does each employee display the correct role even though they are stored in an Employee[] array?**
+
+Each object inherits from the `Employee` class and overrides the `getRole()` method where necessary. Java uses the actual object type at runtime to select the correct implementation.
 
 ## Question 4: Abstraction
 
