@@ -126,11 +126,68 @@ Compile-time polymorphism occurs when Java determines which overloaded method to
 
 Each object inherits from the `Employee` class and overrides the `getRole()` method where necessary. Java uses the actual object type at runtime to select the correct implementation.
 
-## Question 4: Abstraction
 
-_To be completed._
+## Question 4: Abstraction – Notification System
 
----
+### Implementation
+
+The notification system demonstrates abstraction through an abstract parent class called `Notification` and an interface called `Schedulable`.
+
+The `Notification` class contains private final recipient and message fields. It also defines abstract methods for retrieving the notification channel, validating recipients and calculating notification costs.
+
+Three concrete classes extend `Notification`:
+
+- `SmsNotification`: validates phone numbers and charges GHS 0.05 per 160 characters or part thereof.
+- `EmailNotification`: validates email addresses and provides free notifications.
+- `PushNotification`: validates device tokens and provides free notifications.
+
+The `Schedulable` interface defines the `schedule()` method. SMS and Email implement this interface, while Push notifications do not.
+
+The `NotificationService` class uses an `ArrayList` to store notifications, send them and calculate the total cost of valid notifications. It also schedules valid notifications that implement `Schedulable`.
+
+### How to Run
+
+Open the terminal and run:
+
+```bash
+cd q4-abstraction
+javac *.java
+java NotificationTest
+```
+
+### Testing
+
+The program was tested with valid and invalid SMS numbers, email addresses and push notification tokens.
+
+It also tested SMS messages exceeding 160 characters, notification costs, total costs and scheduling.
+
+The successful test results included:
+
+- First SMS cost: GHS 0.05.
+- Second SMS cost: GHS 0.10.
+- Email cost: GHS 0.00.
+- Push notification cost: GHS 0.00.
+- Total cost of valid notifications: GHS 0.15.
+
+Invalid recipients were rejected. Only valid SMS and Email notifications were scheduled.
+
+### Abstraction Experiment
+
+I attempted to create an object directly from the abstract `Notification` class.
+
+The compiler returned this error:
+
+```text
+Notification is abstract; cannot be instantiated
+```
+
+This confirms that an abstract class cannot be instantiated directly. It must be extended by a concrete subclass.
+
+### Reflection: Abstract Class vs Interface
+
+An abstract class is useful when related classes need to share common properties, constructors and behaviours. In this project, all notification types share a recipient, message and sending process.
+
+An interface is useful when different classes need to implement a common capability. The `Schedulable` interface allows SMS and Email notifications to support scheduling without forcing Push notifications to implement a method they do not need.
 
 ## AI Tool Usage Declaration
 
